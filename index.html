@@ -9,26 +9,31 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kütüphanem" />
-  <meta name="theme-color" content="#1e242b" />
+  <meta name="theme-color" content="#2c2119" />
 
-  <!-- Inline SVG App Icon for iPhone Home Screen -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231e293b'/%3E%3Crect x='28' y='34' width='24' height='112' rx='4' fill='%23d97706'/%3E%3Crect x='58' y='44' width='22' height='102' rx='4' fill='%230d9488'/%3E%3Crect x='86' y='28' width='26' height='118' rx='4' fill='%23b91c1c'/%3E%3Crect x='118' y='40' width='24' height='106' rx='4' fill='%233b82f6'/%3E%3Crect x='20' y='146' width='140' height='10' rx='3' fill='%23b45309'/%3E%3C/svg%3E" />
+  <!-- Warm Library App Icon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%232c2119'/%3E%3Crect x='26' y='34' width='26' height='110' rx='4' fill='%23d8cfc2'/%3E%3Crect x='58' y='44' width='24' height='100' rx='4' fill='%23c4b7a3'/%3E%3Crect x='88' y='30' width='26' height='114' rx='4' fill='%23dfd8cc'/%3E%3Crect x='120' y='42' width='26' height='102' rx='4' fill='%23b8aa96'/%3E%3Crect x='18' y='144' width='144' height='12' rx='3' fill='%2378543a'/%3E%3C/svg%3E" />
 
   <style>
     :root {
-      --bg: #f4f1ea;
-      --surface: #ffffff;
-      --surface-soft: #faf8f4;
-      --ink: #1e242b;
-      --ink-muted: #5c6672;
-      --border: #e5dfd3;
-      --wood-frame: #5c3d28;
-      --wood-dark: #3e2718;
-      --wood-shelf: #8b5e3c;
-      --wood-back: #2b1d14;
-      --accent: #1f4e79;
-      --accent-soft: #e8f0f8;
-      --highlight: #f59e0b;
+      --wall: #ebe5da;
+      --wall-deep: #dfd7c8;
+      --surface: #fbf9f5;
+      --ink: #2a211b;
+      --ink-muted: #6e6257;
+      --border: #ddd5c7;
+
+      /* Realistic Warm Walnut Wood */
+      --wood-crown: #4a3323;
+      --wood-frame: #5e422e;
+      --wood-frame-dark: #382518;
+      --wood-plank-top: #966c4c;
+      --wood-plank-mid: #734e34;
+      --wood-plank-bot: #4b311f;
+      --wood-back: #241912;
+
+      --brass: #c9a66b;
+      --brass-dark: #8c6c39;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -37,7 +42,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 0%, #f3eee5 0%, var(--wall) 65%, var(--wall-deep) 100%);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
@@ -47,16 +52,16 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(30, 36, 43, 0.96);
+      z-index: 50;
+      background: rgba(44, 33, 25, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: #fff;
-      padding: calc(12px + var(--safe-top)) 16px 12px 16px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      color: #f6f1e9;
+      padding: calc(10px + var(--safe-top)) 14px 12px 14px;
+      box-shadow: 0 3px 14px rgba(24, 15, 9, 0.25);
     }
     .header-top {
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto 10px auto;
       display: flex;
       align-items: center;
@@ -67,89 +72,90 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
     }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #c2783e, #8b5e3c);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #8b6343, #5a3c26);
+      border: 1px solid rgba(201, 166, 107, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
+      font-size: 16px;
     }
     .brand h1 {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: -0.2px;
+      letter-spacing: 0.1px;
     }
     .brand small {
       display: block;
       font-size: 11px;
-      color: #b7c2ce;
+      color: #c8bba9;
       margin-top: 1px;
     }
     .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
     .icon-btn {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: #fff;
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 13px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #f6f1e9;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    }
+    .icon-btn.primary {
+      background: #9a6b3e;
+      border-color: #b58352;
     }
     .icon-btn:active { transform: scale(0.96); }
-    .icon-btn.primary { background: #d97706; border-color: #d97706; }
 
-    /* Search Bar */
+    /* Search */
     .search-wrap {
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
       position: relative;
     }
     .search-input {
       width: 100%;
-      padding: 10px 38px 10px 36px;
-      border-radius: 12px;
-      border: none;
-      background: rgba(255,255,255,0.14);
+      padding: 9px 36px 9px 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.12);
       color: #fff;
-      font-size: 15px;
+      font-size: 14.5px;
       outline: none;
     }
-    .search-input::placeholder { color: #b7c2ce; }
-    .search-input:focus { background: rgba(255,255,255,0.22); }
+    .search-input::placeholder { color: #c4b7a6; }
+    .search-input:focus { background: rgba(255,255,255,0.18); border-color: rgba(201,166,107,0.5); }
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 14px;
+      font-size: 13px;
       opacity: 0.75;
       pointer-events: none;
     }
     .clear-btn {
       position: absolute;
-      right: 10px;
+      right: 9px;
       top: 50%;
       transform: translateY(-50%);
       background: rgba(255,255,255,0.2);
       color: #fff;
       border: none;
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
-      font-size: 12px;
+      font-size: 11px;
       display: none;
       align-items: center;
       justify-content: center;
@@ -157,62 +163,242 @@
     }
     .clear-btn.show { display: flex; }
 
-    /* Main Container */
     main {
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 12px calc(30px + var(--safe-bottom)) 12px;
+      padding: 14px 10px calc(32px + var(--safe-bottom)) 10px;
     }
 
-    /* Controls: Cabinet Tabs + View Toggle */
-    .controls-bar {
+    /* Search Results */
+    #searchPanel {
+      display: none;
+      margin-bottom: 16px;
+    }
+    #searchPanel.show { display: block; }
+    .search-summary {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 0 0 8px 4px;
+      font-weight: 600;
+    }
+    .result-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 1px 4px rgba(42,33,27,0.05);
+    }
+    .result-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .result-author { font-size: 12px; color: var(--ink-muted); }
+    .result-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #ece5d8;
+      color: #4b3a2c;
+    }
+    .badge.shelf { background: #f3e4c6; color: #7a5219; }
+    .badge.status-loan { background: #f8d7da; color: #842029; }
+    .badge.status-read { background: #d9ead3; color: #274e13; }
+
+    /* =======================================================
+       VIEW 1: REALISTIC 3-CABINET LIBRARY WALL OVERVIEW
+       ======================================================= */
+    .overview-hint {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 0 0 10px 0;
+    }
+
+    .library-wall {
+      position: relative;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .library-wall.zooming {
+      transform: scale(1.06);
+      opacity: 0;
+    }
+
+    /* Crown Molding (Top Cornice) */
+    .library-crown {
+      height: 16px;
+      background: linear-gradient(180deg, #6d4d36 0%, var(--wood-crown) 55%, var(--wood-frame-dark) 100%);
+      border-radius: 6px 6px 2px 2px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      margin: 0 -2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 3 Cabinets Side by Side */
+    .cabinets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--wood-frame-dark);
+      padding: 6px;
+      box-shadow: 0 14px 32px rgba(34, 22, 13, 0.28);
+    }
+
+    .mini-cabinet {
+      background: var(--wood-frame);
+      border-radius: 4px;
+      padding: 6px 5px 5px 5px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .mini-cabinet:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(201,166,107,0.45);
+    }
+    .mini-cabinet:active {
+      transform: scale(0.98);
+    }
+
+    /* Brass Nameplate */
+    .brass-plate {
+      background: linear-gradient(180deg, #dfc28d 0%, var(--brass) 50%, #a58246 100%);
+      color: #2c1e12;
+      border-radius: 3px;
+      padding: 4px 3px;
+      text-align: center;
+      margin-bottom: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.45);
+      border: 1px solid var(--brass-dark);
+    }
+    .brass-plate strong {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .brass-plate span {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Miniature 6 Shelves inside each Cabinet */
+    .mini-shelves {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .mini-shelf {
+      background: var(--wood-back);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.6);
+    }
+    .mini-books-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 1px;
+      height: 46px;
+      padding: 4px 3px 0 3px;
+      overflow: hidden;
+    }
+    .mini-book {
+      flex: 1 1 0;
+      min-width: 2px;
+      max-width: 7px;
+      border-radius: 1px 1px 0 0;
+      box-shadow: inset -1px 0 1px rgba(0,0,0,0.22), inset 1px 0 1px rgba(255,255,255,0.18);
+    }
+    .mini-plank {
+      height: 5px;
+      background: linear-gradient(180deg, var(--wood-plank-top) 0%, var(--wood-plank-mid) 60%, var(--wood-plank-bot) 100%);
+      box-shadow: 0 2px 3px rgba(0,0,0,0.45);
+    }
+
+    .mini-footer {
+      text-align: center;
+      color: #dfd3c3;
+      font-size: 9.5px;
+      padding-top: 5px;
+      opacity: 0.9;
+    }
+
+    /* Baseboard */
+    .library-base {
+      height: 18px;
+      background: linear-gradient(180deg, var(--wood-frame) 0%, var(--wood-frame-dark) 100%);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      margin: 0 -2px;
+    }
+
+    /* =======================================================
+       VIEW 2: ZOOMED CABINET VIEW
+       ======================================================= */
+    #zoomView {
+      display: none;
+      animation: zoomIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #zoomView.active { display: block; }
+    @keyframes zoomIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .zoom-topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .cabinet-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      flex: 1;
-      min-width: 280px;
-      background: #e7e1d5;
-      padding: 4px;
-      border-radius: 13px;
-    }
-    .cab-tab {
-      border: none;
-      background: transparent;
-      padding: 8px 6px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: center;
-      color: var(--ink-muted);
-      transition: all 0.18s ease;
-    }
-    .cab-tab strong { display: block; font-size: 13px; color: inherit; }
-    .cab-tab span { display: block; font-size: 10px; opacity: 0.85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cab-tab.active {
+    .back-btn {
       background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--ink);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
+    .back-btn:active { transform: scale(0.97); }
 
     .view-toggle {
       display: flex;
-      background: #e7e1d5;
-      padding: 4px;
-      border-radius: 11px;
-      gap: 4px;
+      background: #dfd7c8;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
     }
     .view-btn {
       border: none;
       background: transparent;
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-muted);
@@ -221,78 +407,36 @@
     .view-btn.active {
       background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
 
-    /* Search Results Panel */
-    #searchPanel {
-      display: none;
-      margin-bottom: 18px;
-    }
-    #searchPanel.show { display: block; }
-    .search-summary {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin: 0 0 10px 4px;
-      font-weight: 600;
-    }
-    .result-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 10px;
-    }
-    .result-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .result-card:active { transform: scale(0.99); }
-    .result-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-    .result-author { font-size: 12px; color: var(--ink-muted); }
-    .result-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .badge.shelf { background: #fef3c7; color: #92400e; }
-    .badge.status-loan { background: #fee2e2; color: #991b1b; }
-    .badge.status-read { background: #dcfce7; color: #166534; }
-
-    /* Bookshelf Cabinet UI */
+    /* Zoomed Wooden Cabinet */
     .cabinet-box {
       background: var(--wood-frame);
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: 0 10px 28px rgba(45, 29, 17, 0.22), inset 0 2px 3px rgba(255,255,255,0.15);
-      border: 3px solid var(--wood-dark);
+      border-radius: 12px;
+      padding: 12px 10px;
+      box-shadow: 0 12px 28px rgba(38, 25, 16, 0.26), inset 0 1px 2px rgba(255,255,255,0.14);
+      border: 3px solid var(--wood-frame-dark);
     }
     .cabinet-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #f8efe4;
+      color: #f6efe5;
       padding: 2px 4px 10px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 10px;
     }
     .cabinet-header h2 { margin: 0; font-size: 16px; font-weight: 700; }
-    .cabinet-header span { font-size: 12px; color: #e2ccb5; }
+    .cabinet-header span { font-size: 11.5px; color: #d8c8b6; }
 
     .shelf-unit {
       background: var(--wood-back);
-      border-radius: 8px;
+      border-radius: 6px;
       margin-bottom: 12px;
       overflow: hidden;
-      box-shadow: inset 0 6px 14px rgba(0,0,0,0.45);
-      border: 1px solid rgba(0,0,0,0.3);
+      box-shadow: inset 0 6px 14px rgba(0,0,0,0.55);
+      border: 1px solid rgba(0,0,0,0.35);
     }
     .shelf-unit:last-child { margin-bottom: 0; }
 
@@ -301,20 +445,20 @@
       align-items: center;
       justify-content: space-between;
       padding: 6px 10px;
-      background: rgba(0,0,0,0.35);
-      color: #f3e5d5;
-      font-size: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(0,0,0,0.32);
+      color: #e9dfd1;
+      font-size: 11.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .shelf-label-bar strong { font-weight: 700; }
     .shelf-count {
-      background: rgba(255,255,255,0.14);
-      padding: 2px 8px;
+      background: rgba(255,255,255,0.1);
+      padding: 2px 7px;
       border-radius: 99px;
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
-    /* Visual Book Spines Row */
+    /* Calm, Eye-Friendly Book Spines */
     .spines-row {
       display: flex;
       align-items: flex-end;
@@ -324,19 +468,18 @@
       -webkit-overflow-scrolling: touch;
       min-height: 158px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,0.25) transparent;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
     }
     .spine {
       flex: 0 0 auto;
-      width: 28px;
       border-radius: 3px 3px 1px 1px;
-      padding: 6px 2px;
+      padding: 7px 2px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
-      box-shadow: inset -2px 0 4px rgba(0,0,0,0.28), inset 2px 0 3px rgba(255,255,255,0.16), 1px 0 3px rgba(0,0,0,0.35);
+      box-shadow: inset -2px 0 4px rgba(0,0,0,0.18), inset 2px 0 2px rgba(255,255,255,0.22), 1px 0 3px rgba(0,0,0,0.4);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
       user-select: none;
     }
@@ -345,10 +488,10 @@
       z-index: 5;
     }
     .spine.highlighted {
-      outline: 3px solid #fbbf24;
+      outline: 3px solid #e0a94f;
       transform: translateY(-10px) scale(1.06);
       z-index: 10;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 18px rgba(224, 169, 79, 0.85);
     }
     .spine-text {
       writing-mode: vertical-rl;
@@ -360,11 +503,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.15px;
     }
     .spine-dot {
       position: absolute;
-      top: 3px;
+      top: 4px;
       left: 50%;
       transform: translateX(-50%);
       width: 5px;
@@ -374,21 +517,21 @@
 
     .wood-plank {
       height: 12px;
-      background: linear-gradient(180deg, #a6744f 0%, #7a4f30 55%, #5a381f 100%);
-      border-top: 1px solid rgba(255,255,255,0.2);
-      box-shadow: 0 3px 6px rgba(0,0,0,0.35);
+      background: linear-gradient(180deg, var(--wood-plank-top) 0%, var(--wood-plank-mid) 55%, var(--wood-plank-bot) 100%);
+      border-top: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
     }
 
-    /* List View inside Shelf */
+    /* List View */
     .shelf-list-view {
       padding: 8px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 6px;
-      background: #f8f5ef;
+      background: #f5f1e9;
     }
     .list-item {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
@@ -398,8 +541,8 @@
       gap: 2px;
     }
     .list-item.highlighted {
-      border: 2px solid #f59e0b;
-      background: #fffbeb;
+      border: 2px solid #c9923b;
+      background: #fdf6e7;
     }
     .list-item-title { font-size: 13px; font-weight: 600; color: var(--ink); }
     .list-item-meta { font-size: 11px; color: var(--ink-muted); }
@@ -408,7 +551,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(24, 17, 12, 0.58);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 100;
@@ -420,31 +563,31 @@
     .sheet {
       background: var(--surface);
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       border-radius: 20px 20px 0 0;
       padding: 16px 18px calc(20px + var(--safe-bottom)) 18px;
       max-height: 88vh;
       overflow-y: auto;
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.25);
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
       animation: slideUp 0.2s ease-out;
     }
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; }
-      .sheet { border-radius: 18px; padding-bottom: 20px; }
+      .sheet { border-radius: 16px; padding-bottom: 20px; }
     }
     @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0.6; }
+      from { transform: translateY(28px); opacity: 0.6; }
       to { transform: translateY(0); opacity: 1; }
     }
     .sheet-handle {
-      width: 40px;
+      width: 38px;
       height: 4px;
       border-radius: 99px;
-      background: #d5cfc4;
+      background: #d5ccbe;
       margin: 0 auto 12px auto;
     }
-    .sheet-title { margin: 0 0 4px 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
-    .sheet-author { margin: 0 0 14px 0; font-size: 14px; color: var(--ink-muted); }
+    .sheet-title { margin: 0 0 4px 0; font-size: 17.5px; font-weight: 700; line-height: 1.3; }
+    .sheet-author { margin: 0 0 14px 0; font-size: 13.5px; color: var(--ink-muted); }
 
     .info-grid {
       display: grid;
@@ -453,62 +596,58 @@
       margin-bottom: 14px;
     }
     .info-box {
-      background: var(--surface-soft);
+      background: #f3eee5;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
+      border-radius: 9px;
+      padding: 9px 10px;
     }
     .info-box label {
       display: block;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: var(--ink-muted);
       margin-bottom: 3px;
     }
-    .info-box div { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .info-box div { font-size: 12.5px; font-weight: 600; color: var(--ink); }
 
     .field-group { margin-bottom: 12px; }
     .field-group label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; }
     .field-group select, .field-group input, .field-group textarea {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       font-size: 14px;
       font-family: inherit;
       background: #fff;
       color: var(--ink);
     }
-    .field-group textarea { min-height: 68px; resize: vertical; }
+    .field-group textarea { min-height: 66px; resize: vertical; }
 
-    .sheet-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .sheet-actions { display: flex; gap: 8px; margin-top: 14px; }
     .btn {
       flex: 1;
       padding: 11px 14px;
-      border-radius: 11px;
+      border-radius: 10px;
       border: none;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: #ece7dc; color: var(--ink); }
+    .btn-primary { background: #5e422e; color: #fff; }
+    .btn-secondary { background: #e8e0d2; color: var(--ink); }
 
     .toast {
       position: fixed;
       bottom: calc(20px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background: #1e242b;
-      color: #fff;
-      padding: 10px 16px;
+      background: #2c2119;
+      color: #f6f1e9;
+      padding: 9px 16px;
       border-radius: 99px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       z-index: 200;
       opacity: 0;
@@ -522,8 +661,8 @@
 
 <header>
   <div class="header-top">
-    <div class="brand">
-      <div class="brand-icon">📚</div>
+    <div class="brand" onclick="goToOverview()">
+      <div class="brand-icon">🏛️</div>
       <div>
         <h1>Sanal Kütüphanem</h1>
         <small id="totalSubtitle">622 kitap • 3 Dolap, 18 Raf</small>
@@ -547,29 +686,27 @@
     <div id="resultList" class="result-list"></div>
   </div>
 
-  <div class="controls-bar">
-    <div class="cabinet-tabs" role="tablist">
-      <button class="cab-tab active" data-cab="1" onclick="selectCabinet(1)">
-        <strong>1. Dolap</strong>
-        <span>Edebiyat</span>
-      </button>
-      <button class="cab-tab" data-cab="2" onclick="selectCabinet(2)">
-        <strong>2. Dolap</strong>
-        <span>Tarih & Siyaset</span>
-      </button>
-      <button class="cab-tab" data-cab="3" onclick="selectCabinet(3)">
-        <strong>3. Dolap</strong>
-        <span>Düşünce & Bilim</span>
-      </button>
+  <!-- VIEW 1: 3-Cabinet Full Library Wall -->
+  <section id="overviewView">
+    <p class="overview-hint">Yakınlaşmak istediğiniz dolaba dokunun</p>
+    <div id="libraryWall" class="library-wall">
+      <div class="library-crown"></div>
+      <div id="cabinetsGrid" class="cabinets-grid"></div>
+      <div class="library-base"></div>
     </div>
+  </section>
 
-    <div class="view-toggle">
-      <button id="btnShelfView" class="view-btn active" onclick="setView('shelf')">🪵 Raf Görünümü</button>
-      <button id="btnListView" class="view-btn" onclick="setView('list')">☰ Liste</button>
+  <!-- VIEW 2: Zoomed Cabinet -->
+  <section id="zoomView">
+    <div class="zoom-topbar">
+      <button class="back-btn" onclick="goToOverview()">← Tüm Kütüphane</button>
+      <div class="view-toggle">
+        <button id="btnShelfView" class="view-btn active" onclick="setView('shelf')">🪵 Raf</button>
+        <button id="btnListView" class="view-btn" onclick="setView('list')">☰ Liste</button>
+      </div>
     </div>
-  </div>
-
-  <div id="cabinetContainer"></div>
+    <div id="cabinetContainer"></div>
+  </section>
 </main>
 
 <!-- Book Detail Modal -->
@@ -662,33 +799,25 @@
   const SHELF_META = [{"cabinet": 1, "shelf": 1, "label": "Türk Edebiyatı I", "count": 42}, {"cabinet": 1, "shelf": 2, "label": "Türk Edebiyatı II", "count": 42}, {"cabinet": 1, "shelf": 3, "label": "Türk Edebiyatı III", "count": 42}, {"cabinet": 1, "shelf": 4, "label": "Dünya Edebiyatı I", "count": 33}, {"cabinet": 1, "shelf": 5, "label": "Dünya Edebiyatı II", "count": 33}, {"cabinet": 1, "shelf": 6, "label": "Dünya Edebiyatı III", "count": 32}, {"cabinet": 2, "shelf": 1, "label": "Siyasi Tarih & Siyaset I", "count": 37}, {"cabinet": 2, "shelf": 2, "label": "Siyasi Tarih & Siyaset II", "count": 37}, {"cabinet": 2, "shelf": 3, "label": "Uluslararası İlişkiler & Diplomasi I", "count": 25}, {"cabinet": 2, "shelf": 4, "label": "Uluslararası İlişkiler & Diplomasi II", "count": 24}, {"cabinet": 2, "shelf": 5, "label": "Tarih & Medeniyet", "count": 49}, {"cabinet": 2, "shelf": 6, "label": "Halkbilimi, Mitoloji & Yerel Kültür", "count": 28}, {"cabinet": 3, "shelf": 1, "label": "Din, Tasavvuf & İslam Düşüncesi I", "count": 31}, {"cabinet": 3, "shelf": 2, "label": "Din, Tasavvuf & İslam Düşüncesi II", "count": 31}, {"cabinet": 3, "shelf": 3, "label": "Felsefe, Sosyoloji & Düşünce", "count": 50}, {"cabinet": 3, "shelf": 4, "label": "Psikoloji, Kişisel Gelişim & Eğitim", "count": 28}, {"cabinet": 3, "shelf": 5, "label": "Bilim, Doğa & Sağlık", "count": 21}, {"cabinet": 3, "shelf": 6, "label": "İş, Ekonomi & Başvuru Kaynakları", "count": 37}];
 
   const CABINET_TITLES = {
-    1: { name: "1. Dolap – Edebiyat Dolabı", desc: "Türk ve Dünya Edebiyatı (6 Raf)" },
-    2: { name: "2. Dolap – Tarih, Siyaset & Diplomasi", desc: "Siyasi Tarih, Uluslararası İlişkiler, Tarih ve Halkbilimi (6 Raf)" },
-    3: { name: "3. Dolap – Düşünce, Din, Bilim & Yaşam", desc: "Tasavvuf, Felsefe, Psikoloji, Bilim, Ekonomi ve Başvuru (6 Raf)" }
+    1: { short: "Edebiyat", name: "1. Dolap – Edebiyat Dolabı", desc: "Türk ve Dünya Edebiyatı (6 Raf)" },
+    2: { short: "Tarih & Siyaset", name: "2. Dolap – Tarih, Siyaset & Diplomasi", desc: "Siyasi Tarih, Uluslararası İlişkiler, Tarih ve Halkbilimi (6 Raf)" },
+    3: { short: "Düşünce & Bilim", name: "3. Dolap – Düşünce, Din, Bilim & Yaşam", desc: "Tasavvuf, Felsefe, Psikoloji, Bilim, Ekonomi ve Başvuru (6 Raf)" }
   };
 
-  const SPINE_PALETTES = [
-    { bg: "#2b4c7e", fg: "#f8fafc" },
-    { bg: "#7f1d1d", fg: "#fef2f2" },
-    { bg: "#1e4d3b", fg: "#ecfdf5" },
-    { bg: "#854d0e", fg: "#fefce8" },
-    { bg: "#374151", fg: "#f9fafb" },
-    { bg: "#581c87", fg: "#faf5ff" },
-    { bg: "#9a3412", fg: "#fff7ed" },
-    { bg: "#155e75", fg: "#ecfeff" },
-    { bg: "#4c1d95", fg: "#f5f3ff" },
-    { bg: "#3f6212", fg: "#f7fee7" },
-    { bg: "#d6cbb8", fg: "#1f2937" },
-    { bg: "#e7d8c9", fg: "#292524" },
-    { bg: "#1e293b", fg: "#e2e8f0" },
-    { bg: "#6b21a8", fg: "#fdf4ff" },
-    { bg: "#0f766e", fg: "#f0fdfa" }
+  // Standart, göz yormayan sıcak keten / parşömen / taş tonları
+  const CALM_PALETTES = [
+    { bg: "#dfd7c8", fg: "#2d241d" },
+    { bg: "#d5cbb9", fg: "#2d241d" },
+    { bg: "#cabda8", fg: "#282019" },
+    { bg: "#e5dfd2", fg: "#2d241d" },
+    { bg: "#c1b49f", fg: "#261e17" },
+    { bg: "#d9d0c1", fg: "#2d241d" }
   ];
 
   const STORAGE_KEY = "sanal_kutuphanem_overrides_v1";
   const ADDED_KEY = "sanal_kutuphanem_added_v1";
 
-  let currentCabinet = 1;
+  let activeCabinet = null; // null = Overview (3 cabinets), 1/2/3 = Zoomed cabinet
   let currentView = "shelf";
   let selectedBookId = null;
   let highlightedBookId = null;
@@ -715,29 +844,103 @@
     return Math.abs(h);
   }
 
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function updateSubtitle() {
     document.getElementById("totalSubtitle").textContent = `${allBooks.length} kitap • 3 Dolap, 18 Raf`;
   }
 
-  function selectCabinet(cab) {
-    currentCabinet = cab;
-    document.querySelectorAll(".cab-tab").forEach(btn => {
-      btn.classList.toggle("active", Number(btn.dataset.cab) === cab);
-    });
-    renderCabinet();
+  // Render Overview: 3 Cabinets Side by Side
+  function renderOverview() {
+    const grid = document.getElementById("cabinetsGrid");
+    let html = "";
+
+    for (let cab = 1; cab <= 3; cab++) {
+      const cabBooks = allBooks.filter(b => b.vCabinet === cab);
+      const info = CABINET_TITLES[cab];
+
+      html += `
+        <div class="mini-cabinet" onclick="zoomIntoCabinet(${cab})">
+          <div class="brass-plate">
+            <strong>${cab}. Dolap</strong>
+            <span>${info.short}</span>
+          </div>
+          <div class="mini-shelves">
+      `;
+
+      for (let s = 1; s <= 6; s++) {
+        const sBooks = cabBooks.filter(b => b.vShelf === s);
+        html += `<div class="mini-shelf"><div class="mini-books-row">`;
+        const sample = sBooks.slice(0, 26);
+        for (const b of sample) {
+          const h = hashNum(b.title + b.id);
+          const pal = CALM_PALETTES[h % CALM_PALETTES.length];
+          const heightPct = 66 + (h % 32); // 66% - 97%
+          html += `<div class="mini-book" style="background:${pal.bg}; height:${heightPct}%;"></div>`;
+        }
+        html += `</div><div class="mini-plank"></div></div>`;
+      }
+
+      html += `
+          </div>
+          <div class="mini-footer">${cabBooks.length} kitap</div>
+        </div>
+      `;
+    }
+
+    grid.innerHTML = html;
+  }
+
+  function zoomIntoCabinet(cab, skipAnim = false) {
+    activeCabinet = cab;
+    const overviewEl = document.getElementById("overviewView");
+    const wallEl = document.getElementById("libraryWall");
+    const zoomEl = document.getElementById("zoomView");
+
+    if (skipAnim || overviewEl.style.display === "none") {
+      overviewEl.style.display = "none";
+      zoomEl.classList.add("active");
+      renderZoomedCabinet();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
+    wallEl.classList.add("zooming");
+    setTimeout(() => {
+      overviewEl.style.display = "none";
+      wallEl.classList.remove("zooming");
+      zoomEl.classList.add("active");
+      renderZoomedCabinet();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 180);
+  }
+
+  function goToOverview() {
+    activeCabinet = null;
+    highlightedBookId = null;
+    document.getElementById("zoomView").classList.remove("active");
+    document.getElementById("overviewView").style.display = "block";
+    renderOverview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function setView(mode) {
     currentView = mode;
     document.getElementById("btnShelfView").classList.toggle("active", mode === "shelf");
     document.getElementById("btnListView").classList.toggle("active", mode === "list");
-    renderCabinet();
+    if (activeCabinet !== null) renderZoomedCabinet();
   }
 
-  function renderCabinet() {
+  function renderZoomedCabinet() {
     const container = document.getElementById("cabinetContainer");
-    const cabBooks = allBooks.filter(b => b.vCabinet === currentCabinet);
-    const meta = CABINET_TITLES[currentCabinet];
+    const cabBooks = allBooks.filter(b => b.vCabinet === activeCabinet);
+    const meta = CABINET_TITLES[activeCabinet];
 
     let html = `
       <div class="cabinet-box">
@@ -751,12 +954,12 @@
     `;
 
     for (let s = 1; s <= 6; s++) {
-      const shelfInfo = SHELF_META.find(m => m.cabinet === currentCabinet && m.shelf === s);
+      const shelfInfo = SHELF_META.find(m => m.cabinet === activeCabinet && m.shelf === s);
       const sBooks = cabBooks.filter(b => b.vShelf === s);
       const label = shelfInfo ? shelfInfo.label : `${s}. Raf`;
 
       html += `
-        <div class="shelf-unit" id="shelf-${currentCabinet}-${s}">
+        <div class="shelf-unit" id="shelf-${activeCabinet}-${s}">
           <div class="shelf-label-bar">
             <strong>${s}. Raf • ${escapeHtml(label)}</strong>
             <span class="shelf-count">${sBooks.length} kitap</span>
@@ -767,13 +970,13 @@
         html += `<div class="spines-row">`;
         for (const b of sBooks) {
           const h = hashNum(b.title + b.id);
-          const pal = SPINE_PALETTES[h % SPINE_PALETTES.length];
-          const heightPx = 114 + (h % 34); // 114px - 147px realistic variation
-          const widthPx = 25 + (h % 11);   // 25px - 35px thickness
+          const pal = CALM_PALETTES[h % CALM_PALETTES.length];
+          const heightPx = 114 + (h % 32);
+          const widthPx = 26 + (h % 9);
           const isHL = highlightedBookId === b.id ? "highlighted" : "";
           let dotHtml = "";
-          if (b.status === "Ödünç Verildi") dotHtml = `<span class="spine-dot" style="background:#ef4444" title="Ödünç Verildi"></span>`;
-          else if (b.status === "Okunuyor") dotHtml = `<span class="spine-dot" style="background:#22c55e" title="Okunuyor"></span>`;
+          if (b.status === "Ödünç Verildi") dotHtml = `<span class="spine-dot" style="background:#b91c1c" title="Ödünç Verildi"></span>`;
+          else if (b.status === "Okunuyor") dotHtml = `<span class="spine-dot" style="background:#2f6f3e" title="Okunuyor"></span>`;
 
           html += `
             <div class="spine ${isHL}" id="book-el-${b.id}"
@@ -811,17 +1014,9 @@
       if (el) {
         setTimeout(() => {
           el.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
-        }, 80);
+        }, 90);
       }
     }
-  }
-
-  function escapeHtml(s) {
-    return String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   // Search
@@ -848,7 +1043,7 @@
     );
 
     searchPanel.classList.add("show");
-    searchSummary.textContent = `"${q}" için ${matches.length} kitap bulundu (rafta görmek için dokunun):`;
+    searchSummary.textContent = `"${q}" için ${matches.length} kitap bulundu (dolaba yakınlaşmak için dokunun):`;
 
     if (matches.length === 0) {
       resultList.innerHTML = `<div class="result-card"><div class="result-author">Eşleşen kitap bulunamadı.</div></div>`;
@@ -879,7 +1074,7 @@
     clearBtn.classList.remove("show");
     searchPanel.classList.remove("show");
     highlightedBookId = null;
-    renderCabinet();
+    if (activeCabinet !== null) renderZoomedCabinet();
   }
 
   function jumpToBook(id) {
@@ -887,7 +1082,7 @@
     if (!b) return;
     highlightedBookId = id;
     searchPanel.classList.remove("show");
-    selectCabinet(b.vCabinet);
+    zoomIntoCabinet(b.vCabinet, true);
     showToast(`📍 ${b.vCabinet}. Dolap – ${b.vShelf}. Raf`);
   }
 
@@ -929,7 +1124,7 @@
 
     allBooks = loadAllBooks();
     closeModal("detailModal");
-    renderCabinet();
+    if (activeCabinet !== null) renderZoomedCabinet();
     showToast("Kaydedildi");
   }
 
@@ -981,7 +1176,7 @@
     updateSubtitle();
     closeModal("addModal");
     highlightedBookId = newId;
-    selectCabinet(newBook.vCabinet);
+    zoomIntoCabinet(newBook.vCabinet, true);
     showToast("Yeni kitap eklendi!");
   }
 
@@ -1012,7 +1207,7 @@
   // Init
   populateShelfSelect();
   updateSubtitle();
-  renderCabinet();
+  renderOverview();
 </script>
 </body>
 </html>
